@@ -1,0 +1,44 @@
+
+$break-sm: 20rem;
+$break-md: 64.0625rem;
+$break-lg: 75rem;
+$break-xl: 90rem;
+
+$nav-height--expanded: 100vh;
+$nav-height--collapsed: 8rem;
+$logo-height--expanded: 40vh;
+$logo-height--collapsed: 4rem;
+$nav-height--mobile--expanded: 100vh;
+$nav-height--mobile--collapsed: 8rem;
+$logo-height--mobile--expanded: 10vh;
+$logo-height--mobile--collapsed: 5rem;
+
+$texture-brushed: url('../assets/img/brushed-alum-dark.png');
+
+@function fluid($min, $max, $rate) {
+  @return clamp($min, calc((100vw - 499px) * #{$rate}), $max);
+}
+
+@mixin brushed-texture($z: null, $radius: null) {
+  &::before {
+    content: ' ';
+    display: block;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background-image: $texture-brushed;
+    background-size: auto;
+    background-position: center;
+    transform: scaleX(-1);
+
+    @if $z {
+      z-index: $z;
+    }
+
+    @if $radius {
+      border-radius: $radius;
+    }
+  }
+}
